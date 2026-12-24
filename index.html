@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALES SOCCER | Football en temps réel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f2f4f8;
+      color: #17243b;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background: #101e35;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .logo { font-size: 27px; font-weight: 900; }
+    .logo span { color: #e8bb48; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    nav a:hover { color: #e8bb48; }
+    .hero {
+      background: linear-gradient(120deg, #101e35, #203b60);
+      color: white;
+      padding: 65px 7%;
+    }
+    .hero h1 { font-size: 38px; margin-bottom: 15px; }
+    .hero h1 span { color: #e8bb48; }
+    .hero p { color: #d3dbea; font-size: 16px; }
+    main { padding: 35px 7%; }
+    .section-title {
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 23px;
+      box-shadow: 0 3px 14px #15233a10;
+    }
+    .card h3 { font-size: 15px; color: #68758a; }
+    .card strong {
+      display: block;
+      font-size: 27px;
+      margin-top: 12px;
+    }
+    .gold { color: #b68b20; }
+    .match {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px;
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .score { font-size: 22px; font-weight: bold; }
+    .status { color: #b68b20; font-size: 12px; }
+    .empty {
+      color: #68758a;
+      text-align: center;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+    }
+    footer {
+      background: #101e35;
+      color: #cbd4e2;
+      text-align: center;
+      padding: 25px;
+      margin-top: 45px;
+      font-size: 13px;
+    }
+    @media(max-width:600px) {
+      .hero h1 { font-size: 29px; }
+      header { padding: 20px 5%; }
+      main { padding: 28px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ALES <span>SOCCER</span></div>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#resultats">Résultats</a>
+    <a href="#competitions">Compétitions</a>
+    <a href="#statistiques">Statistiques</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>LE FOOTBALL, <span>EN TEMPS RÉEL.</span></h1>
+  <p>Résultats, classements, performances et statistiques de tes compétitions FC 27.</p>
+</section>
+
+<main>
+  <h2 class="section-title" id="statistiques">TABLEAU DE BORD</h2>
+
+  <div class="dashboard">
+    <div class="card">
+      <h3>Matchs joués</h3>
+      <strong>0</strong>
+    </div>
+    <div class="card">
+      <h3>Buts inscrits</h3>
+      <strong>0</strong>
+    </div>
+    <div class="card">
+      <h3>Compétitions</h3>
+      <strong>2</strong>
+    </div>
+    <div class="card">
+      <h3>Victoires</h3>
+      <strong class="gold">0</strong>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="resultats">DERNIERS RÉSULTATS</h2>
+  <div class="empty">
+    Aucun match enregistré pour le moment.<br>
+    Les premiers résultats apparaîtront ici.
+  </div>
+
+  <br><br>
+  <h2 class="section-title" id="competitions">COMPÉTITIONS</h2>
+  <div class="dashboard">
+    <div class="card">
+      <h3>🏆 CHAMPIONNAT</h3>
+      <strong class="gold">Classement</strong>
+      <p>Résultats et performances des équipes.</p>
+    </div>
+    <div class="card">
+      <h3>⭐ LIGUE DES CHAMPIONS</h3>
+      <strong class="gold">LDC</strong>
+      <p>Une compétition européenne à suivre.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  ALES SOCCER © 2026 — LE FOOTBALL, EN TEMPS RÉEL.
+</footer>
+
+</body>
+</html>
