@@ -1,0 +1,71 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ligue des Champions | ALES SOCCER</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#071b49;
+  --blue2:#102e70;
+  --electric:#2864e8;
+  --gold:#e5c46b;
+  --white:#fff;
+  --light:#f3f5fa;
+  --text:#111827;
+  --grey:#8792a7;
+  --border:#e1e6f0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--text)}
+a{text-decoration:none;color:inherit}
+
+.topline{
+  background:#030b20;color:#dce6ff;
+  padding:9px 5%;display:flex;justify-content:space-between;
+  font-size:10px;font-weight:900;letter-spacing:1.6px;
+  text-transform:uppercase;
+}
+.topline span{color:var(--gold)}
+
+header{
+  background:#fff;padding:17px 5%;display:flex;
+  justify-content:space-between;align-items:center;
+  border-bottom:3px solid var(--electric);
+  position:sticky;top:0;z-index:100;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px;color:#101827}
+.logo span{color:var(--electric)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#8992a4;margin-top:-3px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{font-size:10px;font-weight:900;text-transform:uppercase;transition:.2s}
+nav a:hover{color:var(--electric)}
+
+.hero{
+  min-height:490px;padding:75px 7%;display:flex;align-items:center;
+  color:white;position:relative;overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(3,12,39,.96),rgba(7,27,73,.68)),
+    url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1900&q=85')
+    center/cover;
+}
+.hero:after{
+  content:"CHAMPIONS";
+  position:absolute;right:-20px;bottom:-45px;
+  font-size:clamp(70px,14vw,180px);font-weight:900;
+  color:rgba(255,255,255,.055);letter-spacing:-9px;
+}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.eyebrow{
+  display:inline-block;background:var(--gold);color:#071b49;
+  padding:8px 13px;font-size:10px;font-weight:900;
+  letter-spacing:2px;margin-bottom:23px;
+}
+.hero h1{
+  font-family:'Playfair
