@@ -1,0 +1,373 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bundesliga | ALES SOCCER</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --red:#d71920;
+  --red-dark:#a90e16;
+  --black:#101010;
+  --dark:#191919;
+  --gold:#d5ae57;
+  --white:#fff;
+  --grey:#929292;
+  --light:#f4f4f4;
+  --border:#e5e5e5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#f4f4f4;
+  color:#171717;
+}
+
+a{text-decoration:none;color:inherit}
+
+.topline{
+  background:#0c0c0c;
+  color:white;
+  padding:9px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.topline span{color:var(--gold)}
+
+header{
+  background:#fff;
+  padding:17px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:4px solid var(--red);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1.5px;
+  color:#111;
+}
+
+.logo span{color:var(--red)}
+
+.logo small{
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#777;
+  margin-top:-3px;
+}
+
+nav{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  font-size:11px;
+  font-weight:900;
+  text-transform:uppercase;
+  transition:.2s;
+}
+
+nav a:hover{color:var(--red)}
+
+.hero{
+  min-height:440px;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.48)),
+  url('https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1800&q=85')
+  center/cover;
+  color:white;
+  padding:75px 7%;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after{
+  content:"BUNDESLIGA";
+  position:absolute;
+  right:-30px;
+  bottom:-30px;
+  font-size:clamp(75px,15vw,190px);
+  font-weight:900;
+  color:rgba(255,255,255,.07);
+  letter-spacing:-10px;
+  pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:2;max-width:750px}
+
+.eyebrow{
+  display:inline-block;
+  background:var(--red);
+  padding:8px 13px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,8vw,95px);
+  line-height:.95;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.hero h1 span{color:var(--red)}
+
+.hero p{
+  color:#ddd;
+  font-size:15px;
+  line-height:1.7;
+  max-width:540px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:12px;
+  margin-top:28px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:13px 20px;
+  font-size:11px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  display:inline-block;
+}
+
+.btn-red{background:var(--red);color:white}
+.btn-outline{border:1px solid white;color:white}
+
+.ticker{
+  background:var(--red);
+  color:white;
+  padding:13px 5%;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  display:flex;
+  gap:25px;
+  overflow:hidden;
+}
+
+.ticker span{white-space:nowrap}
+
+main{
+  max-width:1300px;
+  margin:auto;
+  padding:45px 5%;
+}
+
+.section{margin-bottom:55px}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  border-bottom:2px solid #111;
+  padding-bottom:14px;
+  margin-bottom:22px;
+  gap:15px;
+}
+
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  text-transform:uppercase;
+}
+
+.section-heading h2 span{color:var(--red)}
+
+.section-heading p{
+  font-size:10px;
+  font-weight:800;
+  color:#888;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  padding:25px;
+  box-shadow:0 5px 20px rgba(0,0,0,.035);
+}
+
+.placeholder{
+  text-align:center;
+  padding:35px 15px;
+  color:#888;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.placeholder strong{
+  display:block;
+  color:#222;
+  font-size:16px;
+  margin-bottom:7px;
+}
+
+.table-wrap{overflow-x:auto}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:750px;
+  background:white;
+}
+
+thead{
+  background:#111;
+  color:white;
+}
+
+th{
+  padding:14px 10px;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  text-align:center;
+}
+
+th:nth-child(2){text-align:left}
+
+td{
+  padding:13px 10px;
+  border-bottom:1px solid #eee;
+  font-size:12px;
+  text-align:center;
+  font-weight:600;
+}
+
+td:nth-child(2){
+  text-align:left;
+  font-weight:800;
+}
+
+tbody tr:hover{background:#fff5f5}
+
+.position{color:#999;font-weight:900}
+.points{color:var(--red);font-weight:900}
+
+.results-grid,.fixtures-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.match-card{
+  background:white;
+  border:1px solid var(--border);
+  padding:18px;
+}
+
+.match-date{
+  color:#999;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+.match-teams{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  font-weight:900;
+}
+
+.match-score{
+  background:#111;
+  color:white;
+  padding:9px 13px;
+  font-size:16px;
+  font-weight:900;
+}
+
+.match-status{
+  color:var(--red);
+  font-size:9px;
+  font-weight:900;
+  margin-top:12px;
+  text-transform:uppercase;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.stat-card{
+  background:#111;
+  color:white;
+  padding:25px;
+  border-bottom:4px solid var(--red);
+}
+
+.stat-card .number{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  color:var(--gold);
+  font-weight:900;
+}
+
+.stat-card h3{
+  font-size:12px;
+  text-transform:uppercase;
+  margin:8px 0;
+}
+
+.stat-card p{
+  color:#aaa;
+  font-size:11px;
+}
+
+.clubs-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.club-card{
+  background:white;
+  border:1px solid var(--border);
+  padding:20px 12px;
+  text-align:center;
+  transition:.2s;
+}
+
+.club-card:hover{
