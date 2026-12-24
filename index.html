@@ -2,165 +2,756 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALES SOCCER | Football en temps réel</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #f2f4f8;
-      color: #17243b;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      background: #101e35;
-      color: white;
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-    .logo { font-size: 27px; font-weight: 900; }
-    .logo span { color: #e8bb48; }
-    nav { display: flex; gap: 22px; flex-wrap: wrap; }
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    nav a:hover { color: #e8bb48; }
-    .hero {
-      background: linear-gradient(120deg, #101e35, #203b60);
-      color: white;
-      padding: 65px 7%;
-    }
-    .hero h1 { font-size: 38px; margin-bottom: 15px; }
-    .hero h1 span { color: #e8bb48; }
-    .hero p { color: #d3dbea; font-size: 16px; }
-    main { padding: 35px 7%; }
-    .section-title {
-      font-size: 23px;
-      margin-bottom: 20px;
-    }
-    .dashboard {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-      margin-bottom: 35px;
-    }
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 23px;
-      box-shadow: 0 3px 14px #15233a10;
-    }
-    .card h3 { font-size: 15px; color: #68758a; }
-    .card strong {
-      display: block;
-      font-size: 27px;
-      margin-top: 12px;
-    }
-    .gold { color: #b68b20; }
-    .match {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px;
-      background: white;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      gap: 12px;
-    }
-    .score { font-size: 22px; font-weight: bold; }
-    .status { color: #b68b20; font-size: 12px; }
-    .empty {
-      color: #68758a;
-      text-align: center;
-      padding: 30px;
-      background: white;
-      border-radius: 10px;
-    }
-    footer {
-      background: #101e35;
-      color: #cbd4e2;
-      text-align: center;
-      padding: 25px;
-      margin-top: 45px;
-      font-size: 13px;
-    }
-    @media(max-width:600px) {
-      .hero h1 { font-size: 29px; }
-      header { padding: 20px 5%; }
-      main { padding: 28px 5%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1424">
+<meta name="description" content="ALES SOCCER : résultats, championnats, Ligue des champions et statistiques de football.">
+<title>ALES SOCCER — Football & Compétitions</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy:#0b1424;
+  --navy2:#111e32;
+  --navy3:#192943;
+  --gold:#d8b45b;
+  --white:#ffffff;
+  --bg:#f3f5f8;
+  --muted:#8793a5;
+  --line:#e6e9ef;
+  --text:#19263a;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+a { color:inherit; text-decoration:none; }
+
+button { font:inherit; cursor:pointer; }
+
+.topbar {
+  height:35px;
+  background:#080f1c;
+  color:#aab4c3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 6%;
+  font-size:11px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+.topbar strong { color:var(--gold); }
+
+.header {
+  background:var(--navy);
+  color:white;
+  padding:22px 6% 0;
+  border-bottom:1px solid #29364a;
+}
+
+.header-main {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  padding-bottom:22px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.brand-mark {
+  width:47px;
+  height:47px;
+  border:1px solid var(--gold);
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-family:'Manrope',sans-serif;
+  font-weight:800;
+  font-size:19px;
+  transform:skew(-5deg);
+}
+
+.brand-name {
+  font-family:'Manrope',sans-serif;
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.brand-name span { color:var(--gold); }
+
+.brand-subtitle {
+  display:block;
+  color:#8592a6;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:3px;
+}
+
+.header-label {
+  color:#aab4c3;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.navigation {
+  display:flex;
+  gap:31px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.navigation::-webkit-scrollbar { display:none; }
+
+.navigation a {
+  color:#aeb8c7;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:16px 0;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:.2s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  color:white;
+  border-color:var(--gold);
+}
+
+.hero {
+  background:
+    linear-gradient(90deg,rgba(8,17,31,.98),rgba(8,17,31,.87) 55%,rgba(8,17,31,.5)),
+    radial-gradient(ellipse at 85% 50%,#344b6b 0%,#172840 38%,#0b1424 75%);
+  color:white;
+  padding:75px 8%;
+  min-height:340px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after {
+  content:"AS";
+  position:absolute;
+  right:8%;
+  top:50%;
+  transform:translateY(-50%) skew(-8deg);
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(150px,23vw,300px);
+  font-weight:800;
+  color:rgba(255,255,255,.035);
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative;
+  z-index:1;
+  max-width:650px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.12;
+  font-weight:800;
+  letter-spacing:-2px;
+  margin-bottom:20px;
+}
+
+.hero h1 span { color:var(--gold); }
+
+.hero p {
+  color:#b5c0d0;
+  max-width:510px;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.hero-bottom {
+  display:flex;
+  gap:12px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+
+.hero-button {
+  padding:13px 20px;
+  background:var(--gold);
+  color:#101b2c;
+  font-weight:800;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.hero-button.secondary {
+  background:transparent;
+  border:1px solid #526178;
+  color:white;
+}
+
+main {
+  max-width:1450px;
+  margin:auto;
+  padding:45px 6%;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:23px;
+  gap:20px;
+}
+
+.section-heading h2 {
+  font-family:'Manrope',sans-serif;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+}
+
+.section-tag {
+  color:#98772c;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:25px;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+
+.panel-header {
+  padding:19px 22px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.panel-header h3 {
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.panel-header span {
+  color:#9a7a34;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:800;
+}
+
+.empty-state {
+  padding:45px 20px;
+  text-align:center;
+}
+
+.empty-state strong {
+  display:block;
+  font-family:'Manrope',sans-serif;
+  font-size:15px;
+  margin-bottom:9px;
+}
+
+.empty-state p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.competition-list {
+  display:flex;
+  flex-direction:column;
+}
+
+.competition {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:19px 21px;
+  border-bottom:1px solid var(--line);
+  transition:.2s;
+}
+
+.competition:last-child { border-bottom:0; }
+
+.competition:hover { background:#f8f9fb; }
+
+.competition-icon {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid #e6dfce;
+  color:#a27e31;
+  font-family:'Manrope',sans-serif;
+  font-size:12px;
+  font-weight:800;
+}
+
+.competition-info { flex:1; }
+
+.competition-info strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:4px;
+}
+
+.competition-info small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.competition-arrow {
+  color:#a5afbd;
+  font-size:19px;
+}
+
+.side-panel { display:flex; flex-direction:column; gap:20px; }
+
+.side-links { padding:8px 20px; }
+
+.side-link {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  font-weight:700;
+}
+
+.side-link:last-child { border-bottom:0; }
+
+.side-link span:last-child { color:#b28e42; }
+
+.side-note {
+  padding:22px;
+  background:var(--navy2);
+  color:white;
+  border-radius:5px;
+}
+
+.side-note small {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.side-note h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:19px;
+  margin:12px 0;
+}
+
+.side-note p {
+  color:#aeb9c9;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:25px;
+}
+
+.quick-card {
+  background:white;
+  border:1px solid var(--line);
+  padding:22px;
+  min-height:125px;
+  transition:.2s;
+}
+
+.quick-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.quick-card small {
+  color:#a0803b;
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.quick-card h3 {
+  font-family:'Manrope',sans-serif;
+  font-size:17px;
+  margin-top:12px;
+}
+
+.quick-card p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:7px;
+}
+
+.section-space { margin-top:48px; }
+
+footer {
+  background:#080f1c;
+  color:#9ca8b8;
+  padding:40px 6%;
+  margin-top:50px;
+}
+
+.footer-inner {
+  max-width:1450px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.footer-brand {
+  color:white;
+  font-family:'Manrope',sans-serif;
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.footer-brand span { color:var(--gold); }
+
+.footer-inner p {
+  font-size:11px;
+  line-height:1.8;
+}
+
+.footer-links {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:11px;
+}
+
+.footer-links a:hover { color:var(--gold); }
+
+@media(max-width:900px) {
+  .layout { grid-template-columns:1fr; }
+  .quick-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  .topbar { padding:0 5%; font-size:9px; }
+  .header { padding:18px 5% 0; }
+  .header-label { display:none; }
+  .brand-name { font-size:20px; }
+  .navigation { gap:22px; }
+  .hero { padding:55px 6%; }
+  main { padding:30px 5%; }
+  .quick-grid { grid-template-columns:1fr 1fr; }
+  .section-heading h2 { font-size:19px; }
+}
+</style>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">ALES <span>SOCCER</span></div>
-  <nav>
-    <a href="#">Accueil</a>
+<div class="topbar">
+  <span><strong>AS</strong> — ALES SOCCER</span>
+  <span>Football · Compétitions · Statistiques</span>
+</div>
+
+<header class="header">
+  <div class="header-main">
+    <a class="brand" href="#">
+      <div class="brand-mark">AS</div>
+      <div>
+        <div class="brand-name">ALES <span>SOCCER</span></div>
+        <span class="brand-subtitle">FOOTBALL & PERFORMANCE</span>
+      </div>
+    </a>
+    <div class="header-label">La référence de tes compétitions</div>
+  </div>
+
+  <nav class="navigation">
+    <a class="active" href="#accueil">Accueil</a>
+    <a href="#championnats">Championnats</a>
+    <a href="#ldc">Ligue des champions</a>
     <a href="#resultats">Résultats</a>
-    <a href="#competitions">Compétitions</a>
+    <a href="#classements">Classements</a>
     <a href="#statistiques">Statistiques</a>
+    <a href="#joueurs">Joueurs</a>
+    <a href="#archives">Archives</a>
   </nav>
 </header>
 
-<section class="hero">
-  <h1>LE FOOTBALL, <span>EN TEMPS RÉEL.</span></h1>
-  <p>Résultats, classements, performances et statistiques de tes compétitions FC 27.</p>
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="eyebrow">ALES SOCCER · PLATEFORME FOOTBALL</div>
+    <h1>LE FOOTBALL.<br><span>UNE AUTRE DIMENSION.</span></h1>
+    <p>
+      Retrouvez l'ensemble de vos compétitions, résultats,
+      classements et performances au sein d'une plateforme
+      entièrement dédiée au football.
+    </p>
+    <div class="hero-bottom">
+      <a href="#championnats" class="hero-button">Découvrir les compétitions</a>
+      <a href="#statistiques" class="hero-button secondary">Explorer les statistiques</a>
+    </div>
+  </div>
 </section>
 
 <main>
-  <h2 class="section-title" id="statistiques">TABLEAU DE BORD</h2>
 
-  <div class="dashboard">
-    <div class="card">
-      <h3>Matchs joués</h3>
-      <strong>0</strong>
-    </div>
-    <div class="card">
-      <h3>Buts inscrits</h3>
-      <strong>0</strong>
-    </div>
-    <div class="card">
-      <h3>Compétitions</h3>
-      <strong>2</strong>
-    </div>
-    <div class="card">
-      <h3>Victoires</h3>
-      <strong class="gold">0</strong>
+  <div class="section-heading">
+    <div>
+      <div class="section-tag">L'univers ALES SOCCER</div>
+      <h2>Votre espace football</h2>
+      <p>Toutes les données de vos compétitions réunies au même endroit.</p>
     </div>
   </div>
 
-  <h2 class="section-title" id="resultats">DERNIERS RÉSULTATS</h2>
-  <div class="empty">
-    Aucun match enregistré pour le moment.<br>
-    Les premiers résultats apparaîtront ici.
+  <div class="layout">
+
+    <div>
+
+      <section class="panel" id="resultats">
+        <div class="panel-header">
+          <h3>Derniers résultats</h3>
+          <span>RÉSULTATS</span>
+        </div>
+        <div class="empty-state">
+          <strong>Aucune rencontre enregistrée</strong>
+          <p>Les résultats de vos matchs apparaîtront ici<br>au fur et à mesure de la saison.</p>
+        </div>
+      </section>
+
+      <section class="section-space" id="championnats">
+        <div class="section-heading">
+          <div>
+            <div class="section-tag">Les compétitions nationales</div>
+            <h2>Championnats</h2>
+            <p>Retrouvez les ligues et leurs classements.</p>
+          </div>
+        </div>
+
+        <div class="panel competition-list">
+          <a class="competition" href="#classements">
+            <div class="competition-icon">CH</div>
+            <div class="competition-info">
+              <strong>Championnat</strong>
+              <small>Classement · Résultats · Calendrier</small>
+            </div>
+            <span class="competition-arrow">›</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-space" id="ldc">
+        <div class="section-heading">
+          <div>
+            <div class="section-tag">La scène européenne</div>
+            <h2>Compétitions internationales</h2>
+            <p>Les grandes compétitions continentales.</p>
+          </div>
+        </div>
+
+        <div class="panel competition-list">
+          <a class="competition" href="#classements">
+            <div class="competition-icon">LDC</div>
+            <div class="competition-info">
+              <strong>Ligue des champions</strong>
+              <small>Classement · Phases · Élimination directe</small>
+            </div>
+            <span class="competition-arrow">›</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="side-panel">
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Navigation</h3>
+          <span>EXPLORER</span>
+        </div>
+        <div class="side-links">
+          <a class="side-link" href="#resultats">
+            <span>Résultats des matchs</span><span>›</span>
+          </a>
+          <a class="side-link" href="#classements">
+            <span>Classements</span><span>›</span>
+          </a>
+          <a class="side-link" href="#statistiques">
+            <span>Statistiques</span><span>›</span>
+          </a>
+          <a class="side-link" href="#joueurs">
+            <span>Performances joueurs</span><span>›</span>
+          </a>
+          <a class="side-link" href="#archives">
+            <span>Archives des saisons</span><span>›</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="side-note">
+        <small>LA PLATEFORME</small>
+        <h3>Le football sous tous ses angles.</h3>
+        <p>
+          Résultats, données collectives, performances
+          individuelles et histoire des compétitions :
+          tout l'univers football au même endroit.
+        </p>
+      </div>
+
+    </aside>
   </div>
 
-  <br><br>
-  <h2 class="section-title" id="competitions">COMPÉTITIONS</h2>
-  <div class="dashboard">
-    <div class="card">
-      <h3>🏆 CHAMPIONNAT</h3>
-      <strong class="gold">Classement</strong>
-      <p>Résultats et performances des équipes.</p>
+  <section class="section-space" id="classements">
+    <div class="section-heading">
+      <div>
+        <div class="section-tag">Hiérarchie des compétitions</div>
+        <h2>Classements</h2>
+        <p>Les positions et performances des équipes.</p>
+      </div>
     </div>
-    <div class="card">
-      <h3>⭐ LIGUE DES CHAMPIONS</h3>
-      <strong class="gold">LDC</strong>
-      <p>Une compétition européenne à suivre.</p>
+    <div class="panel">
+      <div class="empty-state">
+        <strong>Les classements seront bientôt disponibles</strong>
+        <p>Les tableaux seront alimentés à partir des résultats enregistrés.</p>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="section-space" id="statistiques">
+    <div class="section-heading">
+      <div>
+        <div class="section-tag">Données & analyses</div>
+        <h2>Statistiques</h2>
+        <p>Une analyse approfondie des performances collectives et individuelles.</p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <a href="#statistiques" class="quick-card">
+        <small>Collectif</small>
+        <h3>Possession</h3>
+        <p>Contrôle du jeu et maîtrise du ballon.</p>
+      </a>
+      <a href="#statistiques" class="quick-card">
+        <small>Collectif</small>
+        <h3>Performances</h3>
+        <p>Tirs, passes, occasions et discipline.</p>
+      </a>
+      <a href="#joueurs" class="quick-card">
+        <small>Individuel</small>
+        <h3>Notes joueurs</h3>
+        <p>Évaluations et moyennes individuelles.</p>
+      </a>
+      <a href="#joueurs" class="quick-card">
+        <small>Individuel</small>
+        <h3>Buteurs & passeurs</h3>
+        <p>Les classements des performances offensives.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section-space" id="joueurs">
+    <div class="section-heading">
+      <div>
+        <div class="section-tag">Performances individuelles</div>
+        <h2>Espace joueurs</h2>
+        <p>Suivi des performances et statistiques de chaque joueur.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="empty-state">
+        <strong>Base de données des joueurs</strong>
+        <p>Les fiches individuelles seront intégrées ultérieurement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space" id="archives">
+    <div class="section-heading">
+      <div>
+        <div class="section-tag">Histoire & palmarès</div>
+        <h2>Archives</h2>
+        <p>Retrouvez les saisons précédentes et leur historique.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="empty-state">
+        <strong>Les archives seront ouvertes prochainement</strong>
+        <p>Les saisons terminées et leurs palmarès seront conservés ici.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  ALES SOCCER © 2026 — LE FOOTBALL, EN TEMPS RÉEL.
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">ALES <span>SOCCER</span></div>
+      <p>Football · Compétitions · Statistiques</p>
+    </div>
+    <div class="footer-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#championnats">Championnats</a>
+      <a href="#statistiques">Statistiques</a>
+      <a href="#archives">Archives</a>
+    </div>
+    <p>© 2026 ALES SOCCER</p>
+  </div>
 </footer>
 
 </body>
 </html>
+
