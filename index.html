@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<meta name="description" content="ALES SOCCER - Football Media, compétitions, résultats et statistiques FC 27.">
+<meta name="description" content="ALES SOCCER - Football Media, compétitions, articles et archives FC 27.">
 <title>ALES SOCCER | Football Media</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,8 +84,6 @@ main{max-width:1350px;margin:auto;padding:55px 25px 90px}
 .section-kicker{font-size:10px;font-weight:900;letter-spacing:2.5px;color:#a17e37;margin-bottom:9px}
 .section-heading h2{font:700 32px 'Playfair Display',serif}
 .section-heading p{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
-.section-heading-row{display:flex;justify-content:space-between;align-items:end;gap:20px}
-.section-note{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
 
 .competition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .comp-card{
@@ -95,8 +93,6 @@ main{max-width:1350px;margin:auto;padding:55px 25px 90px}
  min-height:180px;
  position:relative;
  overflow:hidden;
- display:block;
- color:inherit;
  cursor:pointer;
  transition:transform .25s,box-shadow .25s,border-color .25s
 }
@@ -132,6 +128,7 @@ main{max-width:1350px;margin:auto;padding:55px 25px 90px}
  font-size:9px;font-weight:900;letter-spacing:1.5px;
  color:var(--accent);margin-top:16px;display:block
 }
+.comp-card.selected{outline:3px solid var(--accent);outline-offset:-3px}
 
 .pl{--accent:#e32636;--title:#182039;--watermark:#e326360c}
 .l1{--accent:#2361ad;--title:#112c50;--watermark:#2361ad0c}
@@ -149,25 +146,199 @@ main{max-width:1350px;margin:auto;padding:55px 25px 90px}
 .europe-band p{font-size:11px;color:#c2cbed;margin-top:5px}
 .europe-band span{font-size:10px;letter-spacing:2px;color:#aebcff;font-weight:900}
 
-.global-panel{background:white;border:1px solid #e0e5eb;padding:25px}
-.global-panel h3{font:700 22px 'Playfair Display',serif;margin-bottom:12px}
-.global-panel p{font-size:12px;color:var(--muted);line-height:1.8}
+/* ESPACE INTERACTIF DES COMPÉTITIONS */
+.workspace{margin-top:55px;scroll-margin-top:100px;animation:workspaceIn .5s ease both}
+@keyframes workspaceIn{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.workspace-head{
+ padding:55px 38px;color:white;
+ background:linear-gradient(100deg,var(--dark),#10243ddd),var(--stadium) center/cover;
+ border-bottom:5px solid var(--accent);
+ position:relative;overflow:hidden;
+ min-height:260px;
+ display:flex;flex-direction:column;justify-content:center
+}
+.workspace-head:after{
+ content:attr(data-mark);
+ position:absolute;right:25px;top:-35px;
+ font-size:180px;font-weight:900;color:#ffffff12;
+ pointer-events:none
+}
+.workspace-head>*{position:relative;z-index:1}
+.workspace-head .country{font-size:10px;letter-spacing:3px;font-weight:900;color:var(--light)}
+.workspace-head h2{font:800 clamp(35px,5vw,58px) 'Playfair Display',serif;margin:12px 0}
+.workspace-head p{font-size:12px;color:#d0d9e5}
+.workspace-label{
+ display:inline-block;margin-top:20px;
+ border:1px solid #ffffff55;padding:8px 12px;
+ font-size:9px;letter-spacing:1.5px;font-weight:800;width:max-content
+}
+
+.workspace-tabs{
+ display:flex;flex-wrap:wrap;
+ background:#fff;border:1px solid #e1e5eb;border-top:0
+}
+.workspace-tabs button{
+ border:0;background:white;padding:17px 19px;
+ font-size:10px;font-weight:900;letter-spacing:1px;
+ color:#637187;border-bottom:3px solid transparent;
+ transition:.2s
+}
+.workspace-tabs button:hover{color:var(--accent)}
+.workspace-tabs button.active{
+ color:var(--accent);border-bottom-color:var(--accent)
+}
+.content-panel{display:none;padding-top:22px}
+.content-panel.active{display:block;animation:panelIn .3s ease}
+@keyframes panelIn{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.panel{
+ background:white;border:1px solid #e0e5eb;
+ padding:23px;margin-bottom:18px;min-width:0
+}
+.panel h3{font:700 22px 'Playfair Display',serif;margin-bottom:16px}
+.panel-kicker{font-size:9px;font-weight:900;letter-spacing:2px;color:var(--accent);margin-bottom:9px}
+.panel-header{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;margin-bottom:16px
+}
+.panel-header h3{margin:0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}
+th{
+ padding:12px 8px;text-align:center;
+ background:#f2f4f7;color:#617087;
+ font-size:9px;letter-spacing:.5px
+}
+th:nth-child(2),td:nth-child(2){text-align:left}
+td{
+ padding:12px 8px;text-align:center;
+ border-bottom:1px solid #edf0f3;color:#4e5c70
+}
 .empty{
- padding:25px;background:#f4f6f8;
- border:1px dashed #d8b66a;
+ padding:25px;background:var(--pale);
+ border:1px dashed var(--accent);
  color:#718096;text-align:center;
  font-size:11px;line-height:1.8
 }
+.note{font-size:10px;color:#7a8796;line-height:1.8;margin-top:13px}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat-box{background:white;padding:18px;border-left:3px solid var(--gold);border:1px solid #e0e5eb;border-left:3px solid var(--gold)}
+.stat-box{background:#f4f6f8;padding:18px;border-left:3px solid var(--accent)}
 .stat-box span{font-size:9px;color:#778395;letter-spacing:1px;font-weight:800}
 .stat-box strong{display:block;font-size:23px;margin-top:8px;color:#172840}
 .stat-box small{font-size:10px;color:#7b8795}
+.two-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rank-table td:first-child{font-weight:900;color:var(--accent)}
+.rank-table td:last-child{font-weight:800}
+.back-button{
+ margin-top:20px;border:1px solid #d5dce5;
+ background:white;padding:11px 15px;
+ font-size:10px;font-weight:900;letter-spacing:1px;color:#30415b
+}
+.back-button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ARTICLES */
+.articles-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px
+}
+.article-card{
+ background:white;
+ border:1px solid #e0e5eb;
+ overflow:hidden;
+ transition:transform .25s,box-shadow .25s
+}
+.article-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 15px 35px #07142618
+}
+.article-visual{
+ min-height:175px;
+ padding:22px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ color:white;
+ position:relative;
+ overflow:hidden
+}
+.article-visual:after{
+ content:attr(data-mark);
+ position:absolute;
+ right:8px;
+ bottom:-35px;
+ font-size:115px;
+ font-weight:900;
+ color:#ffffff16
+}
+.article-visual>*{position:relative;z-index:1}
+.article-visual.featured{background:linear-gradient(120deg,#10243d,#1d4168)}
+.article-visual.analysis{background:linear-gradient(120deg,#25233c,#48436e)}
+.article-visual.news{background:linear-gradient(120deg,#173b32,#26775b)}
+.article-category{
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:2px;
+ color:var(--gold)
+}
+.article-number{
+ font:800 43px 'Playfair Display',serif;
+ letter-spacing:-2px
+}
+.article-content{padding:22px}
+.article-content h3{
+ font:700 21px 'Playfair Display',serif;
+ color:#152238;
+ line-height:1.35
+}
+.article-content p{
+ font-size:11px;
+ line-height:1.8;
+ color:#758194;
+ margin-top:10px
+}
+.article-status{
+ display:inline-block;
+ margin-top:17px;
+ padding:7px 10px;
+ background:#f1f3f6;
+ color:#647187;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:1px
+}
+.articles-intro{
+ background:white;
+ border-left:4px solid var(--gold);
+ padding:22px 25px;
+ margin-bottom:20px
+}
+.articles-intro h3{
+ font:700 21px 'Playfair Display',serif;
+ margin-bottom:7px
+}
+.articles-intro p{
+ font-size:11px;
+ line-height:1.8;
+ color:#758194
+}
+
+/* ARCHIVES ET PIED DE PAGE */
+.global-panel{background:white;border:1px solid #e0e5eb;padding:25px}
+.global-panel h3{font:700 22px 'Playfair Display',serif;margin-bottom:12px}
+.global-panel p{font-size:12px;color:var(--muted);line-height:1.8}
 
 footer{background:var(--navy);color:white;padding:38px 25px}
 .footer-inner{
  max-width:1300px;margin:auto;
- display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
+ display:flex;justify-content:space-between;
+ gap:20px;flex-wrap:wrap
 }
 .footer-inner p{font-size:11px;color:#9eacbd;line-height:1.8}
 .footer-tag{font-size:9px;letter-spacing:2px;color:var(--gold);margin-top:5px}
@@ -176,27 +347,39 @@ footer{background:var(--navy);color:white;padding:38px 25px}
  position:fixed;top:0;left:0;height:3px;width:0;
  background:var(--gold);z-index:200;transition:width .08s linear
 }
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal{
+ opacity:0;transform:translateY(25px);
+ transition:opacity .7s ease,transform .7s ease
+}
 .reveal.visible{opacity:1;transform:translateY(0)}
 #topButton{
  position:fixed;right:22px;bottom:22px;
  width:43px;height:43px;border:0;
- background:var(--navy);color:white;font-size:18px;
- z-index:90;opacity:0;pointer-events:none;transition:.25s
+ background:var(--navy);color:white;
+ font-size:18px;z-index:90;
+ opacity:0;pointer-events:none;transition:.25s
 }
 #topButton.visible{opacity:1;pointer-events:auto}
 #topButton:hover{background:#203d62}
 
 @media(max-width:850px){
  .competition-grid{grid-template-columns:repeat(2,1fr)}
+ .articles-grid{grid-template-columns:repeat(2,1fr)}
  .header-inner{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:600px){
  nav{gap:12px}
  nav a{font-size:9px}
  .competition-grid{grid-template-columns:1fr}
+ .articles-grid{grid-template-columns:1fr}
+ .two-columns{grid-template-columns:1fr}
  .stats-grid{grid-template-columns:repeat(2,1fr)}
  main{padding:38px 15px 65px}
+ .workspace-head{padding:30px 22px;min-height:230px}
+ .workspace-head:after{font-size:110px;right:5px}
+ .workspace-tabs{overflow-x:auto;flex-wrap:nowrap}
+ .workspace-tabs button{white-space:nowrap;padding:15px}
+ .panel{padding:16px}
  .hero{padding:65px 20px}
  .hero-meta{gap:15px}
  .europe-band{align-items:flex-start;flex-direction:column}
@@ -231,8 +414,7 @@ footer{background:var(--navy);color:white;padding:38px 25px}
    <a href="#accueil">ACCUEIL</a>
    <a href="#championnats">CHAMPIONNATS</a>
    <a href="#europe">EUROPE</a>
-   <a href="#resultats">RÉSULTATS</a>
-   <a href="#statistiques">STATISTIQUES</a>
+   <a href="#articles">ARTICLES</a>
    <a href="#archives">ARCHIVES</a>
   </nav>
  </div>
@@ -243,8 +425,8 @@ footer{background:var(--navy);color:white;padding:38px 25px}
   <div class="kicker">ALES SOCCER · FOOTBALL MEDIA</div>
   <h1>LE FOOTBALL.<br>UNE AUTRE DIMENSION.</h1>
   <p>
-   Les grandes compétitions européennes, les classements,
-   les résultats et les performances réunis dans une seule
+   Les grandes compétitions européennes, les analyses,
+   les articles et les archives réunis dans une seule
    plateforme dédiée à tes saisons FC 27.
   </p>
   <div class="gold-line"></div>
@@ -258,8 +440,8 @@ footer{background:var(--navy);color:white;padding:38px 25px}
     <span>La Ligue des champions</span>
    </div>
    <div>
-    <strong>1 PLATEFORME</strong>
-    <span>Résultats et statistiques</span>
+    <strong>1 ESPACE ÉDITORIAL</strong>
+    <span>Articles et analyses</span>
    </div>
   </div>
  </div>
@@ -280,7 +462,7 @@ footer{background:var(--navy);color:white;padding:38px 25px}
 
  <div class="competition-grid">
 
-  <a href="premier-league.html" class="comp-card pl" data-mark="PL">
+  <button class="comp-card pl" data-id="pl" data-mark="PL" type="button">
    <div class="comp-top">
     <span class="comp-country">ANGLETERRE</span>
     <span class="comp-symbol">PL</span>
@@ -288,9 +470,9 @@ footer{background:var(--navy);color:white;padding:38px 25px}
    <h3>Premier League</h3>
    <p>The English Premier League</p>
    <span class="comp-open">OUVRIR LA COMPÉTITION →</span>
-  </a>
+  </button>
 
-  <a href="ligue-1.html" class="comp-card l1" data-mark="L1">
+  <button class="comp-card l1" data-id="l1" data-mark="L1" type="button">
    <div class="comp-top">
     <span class="comp-country">FRANCE</span>
     <span class="comp-symbol">L1</span>
@@ -298,9 +480,9 @@ footer{background:var(--navy);color:white;padding:38px 25px}
    <h3>Ligue 1</h3>
    <p>Le championnat de France</p>
    <span class="comp-open">OUVRIR LA COMPÉTITION →</span>
-  </a>
+  </button>
 
-  <a href="laliga.html" class="comp-card ll" data-mark="LL">
+  <button class="comp-card ll" data-id="ll" data-mark="LL" type="button">
    <div class="comp-top">
     <span class="comp-country">ESPAGNE</span>
     <span class="comp-symbol">LL</span>
@@ -308,9 +490,9 @@ footer{background:var(--navy);color:white;padding:38px 25px}
    <h3>LaLiga</h3>
    <p>El campeonato español</p>
    <span class="comp-open">OUVRIR LA COMPÉTITION →</span>
-  </a>
+  </button>
 
-  <a href="serie-a.html" class="comp-card sa" data-mark="SA">
+  <button class="comp-card sa" data-id="sa" data-mark="SA" type="button">
    <div class="comp-top">
     <span class="comp-country">ITALIE</span>
     <span class="comp-symbol">SA</span>
@@ -318,9 +500,9 @@ footer{background:var(--navy);color:white;padding:38px 25px}
    <h3>Serie A</h3>
    <p>Il campionato italiano</p>
    <span class="comp-open">OUVRIR LA COMPÉTITION →</span>
-  </a>
+  </button>
 
-  <a href="bundesliga.html" class="comp-card bl" data-mark="BL">
+  <button class="comp-card bl" data-id="bl" data-mark="BL" type="button">
    <div class="comp-top">
     <span class="comp-country">ALLEMAGNE</span>
     <span class="comp-symbol">BL</span>
@@ -328,7 +510,7 @@ footer{background:var(--navy);color:white;padding:38px 25px}
    <h3>Bundesliga</h3>
    <p>Die deutsche Bundesliga</p>
    <span class="comp-open">OUVRIR LA COMPÉTITION →</span>
-  </a>
+  </button>
 
  </div>
 </section>
@@ -355,7 +537,7 @@ footer{background:var(--navy);color:white;padding:38px 25px}
  </div>
 
  <div class="competition-grid">
-  <a href="ligue-des-champions.html" class="comp-card ucl" data-mark="UCL">
+  <button class="comp-card ucl" data-id="ucl" data-mark="UCL" type="button">
    <div class="comp-top">
     <span class="comp-country">EUROPE · UEFA</span>
     <span class="comp-symbol">UCL</span>
@@ -363,76 +545,81 @@ footer{background:var(--navy);color:white;padding:38px 25px}
    <h3>Ligue des champions</h3>
    <p>UEFA Champions League</p>
    <span class="comp-open">OUVRIR LA COMPÉTITION →</span>
-  </a>
+  </button>
  </div>
 </section>
 
-<!-- RESULTATS GENERAUX -->
-<section id="resultats" class="section reveal">
+<!-- ESPACE INTERACTIF DES COMPÉTITIONS -->
+<div id="competition-workspace"></div>
+
+<!-- ARTICLES -->
+<section id="articles" class="section reveal">
+
  <div class="section-heading">
-  <div class="section-kicker">CENTRE DES RENCONTRES</div>
-  <h2>Résultats & scores</h2>
+  <div class="section-kicker">LA RÉDACTION ALES SOCCER</div>
+  <h2>Articles & analyses</h2>
   <p>
-   Le récapitulatif des rencontres disputées dans toutes les compétitions.
+   Retrouvez les publications, les analyses et les contenus
+   éditoriaux consacrés au football.
   </p>
  </div>
 
- <div class="global-panel">
-  <h3>Derniers résultats</h3>
-  <div class="empty">
-   Les résultats apparaîtront ici après l'enregistrement
-   des matchs FC 27.
-  </div>
- </div>
-</section>
-
-<!-- STATISTIQUES GENERALES -->
-<section id="statistiques" class="section reveal">
- <div class="section-heading">
-  <div class="section-kicker">ANALYSE GLOBALE</div>
-  <h2>Statistiques ALES SOCCER</h2>
+ <div class="articles-intro">
+  <h3>Le regard ALES SOCCER sur le football</h3>
   <p>
-   Une vue d'ensemble des performances enregistrées
-   sur l'ensemble des compétitions.
+   Un espace consacré à l'information, à l'analyse et aux
+   grandes histoires du football. Les publications seront
+   progressivement ajoutées à cette rubrique.
   </p>
  </div>
 
- <div class="stats-grid">
-  <div class="stat-box">
-   <span>MATCHS JOUÉS</span>
-   <strong>—</strong>
-   <small>En attente de données</small>
-  </div>
+ <div class="articles-grid">
 
-  <div class="stat-box">
-   <span>BUTS MARQUÉS</span>
-   <strong>—</strong>
-   <small>En attente de données</small>
-  </div>
+  <article class="article-card">
+   <div class="article-visual featured" data-mark="AS">
+    <span class="article-category">À LA UNE</span>
+    <span class="article-number">01</span>
+   </div>
+   <div class="article-content">
+    <h3>Les grandes histoires du football</h3>
+    <p>
+     Retrouvez prochainement nos articles consacrés aux
+     grandes compétitions, aux clubs et aux acteurs du football.
+    </p>
+    <span class="article-status">PUBLICATION À VENIR</span>
+   </div>
+  </article>
 
-  <div class="stat-box">
-   <span>POSSESSION MOYENNE</span>
-   <strong>—</strong>
-   <small>En attente de données</small>
-  </div>
+  <article class="article-card">
+   <div class="article-visual analysis" data-mark="AN">
+    <span class="article-category">ANALYSES</span>
+    <span class="article-number">02</span>
+   </div>
+   <div class="article-content">
+    <h3>Décryptages & analyses</h3>
+    <p>
+     Des analyses tactiques, des comparaisons et des
+     décryptages des grandes actualités du football.
+    </p>
+    <span class="article-status">PUBLICATION À VENIR</span>
+   </div>
+  </article>
 
-  <div class="stat-box">
-   <span>MEILLEUR BUTEUR</span>
-   <strong>—</strong>
-   <small>En attente de données</small>
-  </div>
+  <article class="article-card">
+   <div class="article-visual news" data-mark="FOOT">
+    <span class="article-category">ACTUALITÉS</span>
+    <span class="article-number">03</span>
+   </div>
+   <div class="article-content">
+    <h3>L'actualité du football</h3>
+    <p>
+     Les informations importantes, les événements et les
+     nouvelles qui rythment le monde du football.
+    </p>
+    <span class="article-status">PUBLICATION À VENIR</span>
+   </div>
+  </article>
 
-  <div class="stat-box">
-   <span>MEILLEUR PASSEUR</span>
-   <strong>—</strong>
-   <small>En attente de données</small>
-  </div>
-
-  <div class="stat-box">
-   <span>NOTE MOYENNE</span>
-   <strong>—</strong>
-   <small>En attente de données</small>
-  </div>
  </div>
 </section>
 
@@ -463,7 +650,7 @@ footer{background:var(--navy);color:white;padding:38px 25px}
    <div class="brand-name">ALES SOCCER</div>
    <div class="brand-sub">FOOTBALL MEDIA</div>
    <div class="footer-tag">
-    COMPÉTITIONS · RÉSULTATS · CLASSEMENTS · STATISTIQUES
+    COMPÉTITIONS · ARTICLES · ANALYSES · ARCHIVES
    </div>
   </div>
 
@@ -477,50 +664,334 @@ footer{background:var(--navy);color:white;padding:38px 25px}
 <button id="topButton" type="button" aria-label="Retour en haut">↑</button>
 
 <script>
+const competitions={
+ pl:{
+  name:"Premier League",
+  country:"ANGLETERRE · PREMIER LEAGUE",
+  mark:"PL",
+  dark:"#111b35",
+  accent:"#e32636",
+  light:"#ffc1c8",
+  pale:"#fff1f2",
+  description:"The English Premier League",
+  identity:"LE FOOTBALL ANGLAIS"
+ },
+ l1:{
+  name:"Ligue 1",
+  country:"FRANCE · LIGUE 1",
+  mark:"L1",
+  dark:"#102e57",
+  accent:"#2361ad",
+  light:"#b8d5ff",
+  pale:"#edf4ff",
+  description:"Le championnat de France",
+  identity:"LE FOOTBALL FRANÇAIS"
+ },
+ ll:{
+  name:"LaLiga",
+  country:"ESPAGNE · LALIGA",
+  mark:"LL",
+  dark:"#51201f",
+  accent:"#d92735",
+  light:"#ffc3c3",
+  pale:"#fff0f0",
+  description:"El campeonato español",
+  identity:"EL FÚTBOL ESPAÑOL"
+ },
+ sa:{
+  name:"Serie A",
+  country:"ITALIE · SERIE A",
+  mark:"SA",
+  dark:"#103b2b",
+  accent:"#16834a",
+  light:"#b8f0ce",
+  pale:"#edf9f1",
+  description:"Il campionato italiano",
+  identity:"IL CALCIO ITALIANO"
+ },
+ bl:{
+  name:"Bundesliga",
+  country:"ALLEMAGNE · BUNDESLIGA",
+  mark:"BL",
+  dark:"#351b20",
+  accent:"#d92735",
+  light:"#ffb4bc",
+  pale:"#fff0f1",
+  description:"Die deutsche Bundesliga",
+  identity:"DER DEUTSCHE FUSSBALL"
+ },
+ ucl:{
+  name:"Ligue des champions",
+  country:"EUROPE · UEFA CHAMPIONS LEAGUE",
+  mark:"UCL",
+  dark:"#101b50",
+  accent:"#536fe1",
+  light:"#bdc8ff",
+  pale:"#eef0ff",
+  description:"The Champions League",
+  identity:"LE SOMMET DU FOOTBALL EUROPÉEN"
+ }
+};
+
+const host=document.getElementById("competition-workspace");
+
+function emptyTable(message,columns){
+ return `<tr><td colspan="${columns}">${message}</td></tr>`;
+}
+
+function showCompetition(id){
+ const c=competitions[id];
+ if(!c)return;
+
+ document.querySelectorAll(".comp-card").forEach(card=>{
+  card.classList.toggle("selected",card.dataset.id===id);
+ });
+
+ const isUcl=id==="ucl";
+ const rankingTitle=isUcl
+  ?"Classement de la phase de ligue"
+  :"Classement général";
+
+ const rankingDescription=isUcl
+  ?"Le tableau de la phase de ligue de la compétition européenne."
+  :"Le classement général du championnat.";
+
+ host.innerHTML=`
+ <section class="workspace" id="selected-competition"
+ style="--accent:${c.accent};--dark:${c.dark};--light:${c.light};--pale:${c.pale}">
+
+  <div class="workspace-head" data-mark="${c.mark}">
+   <div class="country">${c.country}</div>
+   <h2>${c.name}</h2>
+   <p>${c.description} · ALES SOCCER · SAISON FC 27</p>
+   <span class="workspace-label">${c.identity}</span>
+  </div>
+
+  <div class="workspace-tabs" role="tablist">
+   <button class="active" type="button" data-tab="classement">CLASSEMENT</button>
+   <button type="button" data-tab="resultats">RÉSULTATS</button>
+   <button type="button" data-tab="calendrier">CALENDRIER</button>
+   <button type="button" data-tab="statistiques">STATISTIQUES</button>
+   <button type="button" data-tab="joueurs">JOUEURS</button>
+  </div>
+
+  <div class="content-panel active" data-panel="classement">
+   <div class="panel">
+    <div class="panel-kicker">TABLEAU DE LA COMPÉTITION</div>
+    <div class="panel-header">
+     <h3>${rankingTitle}</h3>
+    </div>
+    <p class="note">${rankingDescription}</p>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>POS.</th><th>ÉQUIPE</th><th>MJ</th><th>V</th>
+        <th>N</th><th>D</th><th>BP</th><th>BC</th>
+        <th>DB</th><th>PTS</th>
+       </tr>
+      </thead>
+      <tbody>
+       ${emptyTable("Le classement sera alimenté après l'enregistrement des premières rencontres.",10)}
+      </tbody>
+     </table>
+    </div>
+    <p class="note">
+     MJ : matchs joués · V : victoires · N : nuls · D : défaites ·
+     BP : buts pour · BC : buts contre · DB : différence de buts · PTS : points.
+    </p>
+   </div>
+  </div>
+
+  <div class="content-panel" data-panel="resultats">
+   <div class="panel">
+    <div class="panel-kicker">MATCHS DISPUTÉS</div>
+    <h3>Derniers résultats</h3>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr><th>DATE</th><th>RENCONTRE</th><th>SCORE</th><th>JOURNÉE</th></tr>
+      </thead>
+      <tbody>
+       ${emptyTable("Aucun match enregistré dans cette compétition.",4)}
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </div>
+
+  <div class="content-panel" data-panel="calendrier">
+   <div class="panel">
+    <div class="panel-kicker">RENDEZ-VOUS À VENIR</div>
+    <h3>Calendrier des rencontres</h3>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr><th>DATE</th><th>RENCONTRE</th><th>JOURNÉE</th><th>STATUT</th></tr>
+      </thead>
+      <tbody>
+       ${emptyTable("Le calendrier sera renseigné au fil de la saison.",4)}
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </div>
+
+  <div class="content-panel" data-panel="statistiques">
+   <div class="panel-kicker">ANALYSE DE LA COMPÉTITION</div>
+   <div class="stats-grid">
+    <div class="stat-box"><span>MATCHS JOUÉS</span><strong>—</strong><small>En attente</small></div>
+    <div class="stat-box"><span>BUTS MARQUÉS</span><strong>—</strong><small>En attente</small></div>
+    <div class="stat-box"><span>MOYENNE DE BUTS</span><strong>—</strong><small>En attente</small></div>
+    <div class="stat-box"><span>POSSESSION MOYENNE</span><strong>—</strong><small>En attente</small></div>
+    <div class="stat-box"><span>TIRS</span><strong>—</strong><small>En attente</small></div>
+    <div class="stat-box"><span>PRÉCISION DES PASSES</span><strong>—</strong><small>En attente</small></div>
+    <div class="stat-box"><span>TIRS CADRÉS</span><strong>—</strong><small>En attente</small></div>
+    <div class="stat-box"><span>CORNERS</span><strong>—</strong><small>En attente</small></div>
+    <div class="stat-box"><span>FAUTES</span><strong>—</strong><small>En attente</small></div>
+   </div>
+   <p class="note">
+    Les indicateurs seront calculés à partir des statistiques des matchs enregistrés.
+   </p>
+  </div>
+
+  <div class="content-panel" data-panel="joueurs">
+   <div class="two-columns">
+
+    <div class="panel">
+     <div class="panel-kicker">CLASSEMENT INDIVIDUEL</div>
+     <h3>Top buteurs</h3>
+     <div class="table-wrap">
+      <table class="rank-table">
+       <thead>
+        <tr><th>POS.</th><th>JOUEUR</th><th>ÉQUIPE</th><th>BUTS</th></tr>
+       </thead>
+       <tbody>${emptyTable("Les buteurs apparaîtront ici.",4)}</tbody>
+      </table>
+     </div>
+    </div>
+
+    <div class="panel">
+     <div class="panel-kicker">CLASSEMENT INDIVIDUEL</div>
+     <h3>Top passeurs</h3>
+     <div class="table-wrap">
+      <table class="rank-table">
+       <thead>
+        <tr><th>POS.</th><th>JOUEUR</th><th>ÉQUIPE</th><th>PASSES D.</th></tr>
+       </thead>
+       <tbody>${emptyTable("Les passeurs apparaîtront ici.",4)}</tbody>
+      </table>
+     </div>
+    </div>
+
+    <div class="panel">
+     <div class="panel-kicker">ÉVALUATION COLLECTIVE</div>
+     <h3>Notes des équipes</h3>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr><th>POS.</th><th>ÉQUIPE</th><th>NOTE MOY.</th></tr>
+       </thead>
+       <tbody>${emptyTable("Les notes des équipes seront calculées après les matchs.",3)}</tbody>
+      </table>
+     </div>
+    </div>
+
+    <div class="panel">
+     <div class="panel-kicker">ÉVALUATION INDIVIDUELLE</div>
+     <h3>Notes des joueurs</h3>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr><th>POS.</th><th>JOUEUR</th><th>ÉQUIPE</th><th>NOTE</th></tr>
+       </thead>
+       <tbody>${emptyTable("Les notes individuelles seront enregistrées après les matchs.",4)}</tbody>
+      </table>
+     </div>
+    </div>
+
+   </div>
+  </div>
+
+  <button class="back-button" type="button" id="backToCompetitions">
+   ← RETOUR AUX COMPÉTITIONS
+  </button>
+ </section>`;
+
+ host.querySelectorAll(".workspace-tabs button").forEach(button=>{
+  button.addEventListener("click",()=>{
+   showTab(button,button.dataset.tab);
+  });
+ });
+
+ document.getElementById("backToCompetitions").addEventListener("click",()=>{
+  document.getElementById(isUcl?"europe":"championnats")
+   .scrollIntoView({behavior:"smooth"});
+ });
+
+ host.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function showTab(button,name){
+ const workspace=button.closest(".workspace");
+
+ workspace.querySelectorAll(".workspace-tabs button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ workspace.querySelectorAll(".content-panel").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ const panel=workspace.querySelector('[data-panel="'+name+'"]');
+ if(panel)panel.classList.add("active");
+}
+
+/* Ouverture des espaces de compétition */
+document.querySelectorAll(".comp-card").forEach(card=>{
+ card.addEventListener("click",()=>{
+  showCompetition(card.dataset.id);
+ });
+});
+
 /* Apparition progressive des rubriques */
-const revealObserver = new IntersectionObserver(entries => {
- entries.forEach(entry => {
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
   if(entry.isIntersecting){
    entry.target.classList.add("visible");
    revealObserver.unobserve(entry.target);
   }
  });
-}, {threshold:0.12});
+},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(el => {
+document.querySelectorAll(".reveal").forEach(el=>{
  revealObserver.observe(el);
 });
 
-/* Barre de progression du défilement */
-const progress = document.getElementById("scrollProgress");
-const topButton = document.getElementById("topButton");
+/* Barre de progression */
+const progress=document.getElementById("scrollProgress");
+const topButton=document.getElementById("topButton");
 
 function updateScroll(){
- const scrollable =
-  document.documentElement.scrollHeight - window.innerHeight;
+ const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+ const percentage=scrollable>0?(window.scrollY/scrollable)*100:0;
 
- const percentage = scrollable > 0
-  ? (window.scrollY / scrollable) * 100
-  : 0;
-
- progress.style.width = percentage + "%";
- topButton.classList.toggle("visible", window.scrollY > 450);
+ progress.style.width=percentage+"%";
+ topButton.classList.toggle("visible",window.scrollY>450);
 }
 
-window.addEventListener("scroll", updateScroll, {passive:true});
+window.addEventListener("scroll",updateScroll,{passive:true});
 updateScroll();
 
 /* Retour en haut */
-topButton.addEventListener("click", () => {
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
+topButton.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
 });
 </script>
 
 </body>
 </html>
-
 
 
