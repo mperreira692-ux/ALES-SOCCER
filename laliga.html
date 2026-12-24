@@ -1,0 +1,453 @@
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17121e">
+<meta name="description" content="ALES SOCCER — L'univers de LALIGA España.">
+<title>LALIGA España | ALES SOCCER</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#17121e;
+ --navy2:#292033;
+ --red:#d62839;
+ --red-dark:#a81729;
+ --gold:#f2b632;
+ --white:#fff;
+ --paper:#f3f4f6;
+ --muted:#9aa5b5;
+ --border:#e2e5e9;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--paper);color:#172235;font-family:"DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+
+.topline{
+ background:#09070d;color:#c5ceda;padding:9px 5%;
+ display:flex;justify-content:space-between;
+ font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+}
+.topline strong{color:var(--gold)}
+
+header{
+ background:var(--navy);color:white;position:sticky;top:0;
+ z-index:20;box-shadow:0 5px 25px rgba(0,0,0,.2);
+ border-bottom:3px solid var(--red);
+}
+.header-inner{
+ max-width:1300px;min-height:78px;margin:auto;padding:0 25px;
+ display:flex;align-items:center;justify-content:space-between;gap:25px;
+}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{
+ width:43px;height:43px;border:1px solid var(--gold);
+ color:var(--gold);display:grid;place-items:center;
+ font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:21px;
+}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:2px}
+.brand-sub{font-size:8px;letter-spacing:2px;color:#aab5c5;margin-top:3px}
+
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#d6dce5;font-size:11px;font-weight:700;transition:.2s}
+nav a:hover{color:var(--gold)}
+
+.back-link{
+ border:1px solid #536176;padding:9px 13px;color:white;
+ font-size:10px;font-weight:700;text-transform:uppercase;
+ letter-spacing:1px;white-space:nowrap;
+}
+.back-link:hover{border-color:var(--gold);color:var(--gold)}
+
+main{max-width:1300px;padding:25px;margin:auto}
+
+.league-hero{
+ min-height:420px;border-radius:5px;overflow:hidden;
+ position:relative;display:flex;align-items:end;padding:55px;color:white;
+ background:
+ linear-gradient(90deg,rgba(13,8,19,.97) 0%,rgba(24,12,23,.78) 48%,rgba(24,12,23,.15) 100%),
+ linear-gradient(0deg,rgba(13,8,19,.55),transparent),
+ url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=85") center 48%/cover;
+ border-bottom:5px solid var(--red);
+}
+.hero-content{max-width:700px;position:relative;z-index:1}
+.hero-kicker{
+ color:var(--gold);font-size:11px;font-weight:800;
+ letter-spacing:4px;text-transform:uppercase;margin-bottom:15px;
+}
+.league-hero h1{
+ font-family:"Barlow Condensed",sans-serif;
+ font-size:clamp(65px,10vw,125px);line-height:.85;
+ font-weight:900;text-transform:uppercase;letter-spacing:-2px;
+}
+.league-hero h1 span{color:var(--red)}
+.hero-description{
+ color:#d0d7e1;font-size:14px;max-width:480px;
+ line-height:1.8;margin-top:24px;
+}
+.hero-bottom{display:flex;align-items:center;gap:15px;margin-top:30px;flex-wrap:wrap}
+.hero-tag{
+ background:var(--red);color:white;padding:11px 16px;
+ font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+}
+.hero-note{color:#d0d7e1;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+
+.ticker{
+ background:var(--red);color:white;margin-top:17px;padding:13px 20px;
+ display:flex;align-items:center;gap:18px;font-size:10px;
+ font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+}
+.ticker-label{background:white;color:var(--red);padding:5px 8px}
+
+.section{margin-top:43px}
+.section-heading{
+ display:flex;align-items:end;justify-content:space-between;gap:20px;
+ border-bottom:2px solid var(--navy);padding-bottom:13px;margin-bottom:18px;
+}
+.section-heading h2{
+ font-family:"Barlow Condensed",sans-serif;font-size:35px;
+ font-weight:800;text-transform:uppercase;color:var(--navy);line-height:1;
+}
+.section-heading p{color:#7d8795;font-size:11px;margin-top:7px}
+.section-index{
+ color:var(--red);font-family:"Barlow Condensed",sans-serif;
+ font-size:24px;font-weight:800;
+}
+
+.empty-panel{
+ background:white;border:1px solid var(--border);
+ padding:36px 25px;text-align:center;
+}
+.empty-panel .line{width:40px;height:3px;background:var(--red);margin:0 auto 15px}
+.empty-panel h3{font-size:15px;color:var(--navy);margin-bottom:7px}
+.empty-panel p{color:#8590a0;font-size:12px}
+
+.table-wrap{background:white;border:1px solid var(--border);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px;text-align:center}
+th{
+ background:var(--navy);color:white;padding:14px 9px;
+ font-size:10px;letter-spacing:.8px;text-transform:uppercase;
+}
+td{padding:13px 9px;border-bottom:1px solid #edf0f3;font-size:12px;color:#687486}
+.table-empty{padding:35px;color:#8791a0;font-size:12px}
+
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature-card{
+ background:white;border:1px solid var(--border);
+ padding:24px;min-height:160px;position:relative;transition:.2s;
+}
+.feature-card:hover{transform:translateY(-3px);border-color:#e4a5a9}
+.feature-number{
+ color:var(--red);font-family:"Barlow Condensed",sans-serif;
+ font-size:27px;font-weight:800;
+}
+.feature-card h3{color:var(--navy);font-size:15px;margin-top:12px}
+.feature-card p{color:#8490a0;font-size:11px;margin-top:6px}
+.feature-status{
+ display:inline-block;margin-top:17px;padding:5px 8px;
+ background:#f9edef;color:var(--red-dark);
+ font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+}
+
+.clubs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.club-placeholder{
+ min-height:110px;background:white;border:1px solid var(--border);
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:8px;text-align:center;padding:12px;transition:.2s;
+}
+.club-placeholder:hover{border-color:var(--red);transform:translateY(-2px)}
+.club-placeholder strong{color:var(--navy);font-size:11px}
+.club-placeholder span{color:#9ba4b1;font-size:9px}
+.club-symbol{
+ width:34px;height:34px;border:1px solid #dfe3e9;border-radius:50%;
+ display:grid;place-items:center;color:var(--red);
+ font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:11px;
+}
+
+.editorial{
+ background:var(--navy);color:white;padding:34px;
+ display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+ border-left:5px solid var(--red);
+}
+.editorial h2{
+ font-family:"Barlow Condensed",sans-serif;font-size:39px;
+ text-transform:uppercase;line-height:1;
+}
+.editorial h2 span{color:var(--gold)}
+.editorial p{color:#b7c1d0;font-size:12px;line-height:1.9}
+
+.spanish-colors{display:flex;height:5px;margin-top:25px}
+.spanish-colors span{flex:1}
+.spanish-colors span:nth-child(1),
+.spanish-colors span:nth-child(3){background:#c91e32}
+.spanish-colors span:nth-child(2){background:#f5c342}
+
+footer{background:#09070d;color:#aab5c5;padding:35px 25px;margin-top:55px}
+.footer-inner{
+ max-width:1250px;margin:auto;display:flex;
+ justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+}
+.footer-brand{color:white;font-size:18px;font-weight:800;letter-spacing:2px}
+.footer-inner p{font-size:10px;margin-top:5px}
+.footer-right{font-size:10px;letter-spacing:1px;text-transform:uppercase}
+
+@media(max-width:850px){
+ .header-inner{flex-wrap:wrap;padding-top:15px;padding-bottom:15px}
+ nav{order:3;width:100%;gap:15px}
+ .features-grid{grid-template-columns:repeat(2,1fr)}
+ .clubs-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+ main{padding:14px}
+ .topline{font-size:8px;gap:10px}
+ .league-hero{min-height:350px;padding:30px 22px;background-position:center}
+ .league-hero h1{font-size:66px}
+ .features-grid,.editorial{grid-template-columns:1fr}
+ .clubs-grid{grid-template-columns:repeat(2,1fr)}
+ .section-heading h2{font-size:29px}
+ .section-heading{align-items:flex-start}
+ nav{gap:11px 14px}
+ nav a{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+ <span><strong>ALES SOCCER</strong> — INTERNATIONAL FOOTBALL</span>
+ <span>SPANISH FOOTBALL EDITION</span>
+</div>
+
+<header>
+ <div class="header-inner">
+  <a href="index.html" class="brand">
+   <div class="brand-mark">AS</div>
+   <div>
+    <div class="brand-name">ALES SOCCER</div>
+    <div class="brand-sub">Football Data & Media</div>
+   </div>
+  </a>
+
+  <nav>
+   <a href="#accueil">Accueil</a>
+   <a href="#classement">Classement</a>
+   <a href="#resultats">Résultats</a>
+   <a href="#calendrier">Calendrier</a>
+   <a href="#statistiques">Statistiques</a>
+   <a href="#clubs">Clubs</a>
+  </nav>
+
+  <a href="index.html" class="back-link">Retour au site</a>
+ </div>
+</header>
+
+<main>
+
+<section class="league-hero" id="accueil">
+ <div class="hero-content">
+  <div class="hero-kicker">España · El fútbol español</div>
+  <h1>LA<br><span>LIGA.</span></h1>
+  <p class="hero-description">
+   Bienvenue dans l'univers du football espagnol.
+   Découvrez les grands clubs de la péninsule ibérique,
+   les rivalités historiques, les résultats, les classements
+   et les performances de LALIGA dans un espace dédié.
+  </p>
+  <div class="hero-bottom">
+   <span class="hero-tag">Fútbol Español</span>
+   <span class="hero-note">ALES SOCCER — Competition Centre</span>
+  </div>
+ </div>
+</section>
+
+<div class="ticker">
+ <span class="ticker-label">ALES SOCCER</span>
+ <span>EL FÚTBOL · LA PASIÓN · LALIGA ESPAÑA</span>
+</div>
+
+<section class="section" id="classement">
+ <div class="section-heading">
+  <div>
+   <h2>Clasificación</h2>
+   <p>Le classement général du championnat espagnol.</p>
+  </div>
+  <span class="section-index">01</span>
+ </div>
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Pos.</th><th>Club</th><th>MJ</th><th>V</th>
+     <th>N</th><th>D</th><th>BP</th><th>BC</th>
+     <th>Diff.</th><th>Pts</th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr><td colspan="10" class="table-empty">
+     Le classement sera publié après l'enregistrement des premières rencontres.
+    </td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="section" id="resultats">
+ <div class="section-heading">
+  <div>
+   <h2>Últimos resultados</h2>
+   <p>Les dernières rencontres disputées.</p>
+  </div>
+  <span class="section-index">02</span>
+ </div>
+ <div class="empty-panel">
+  <div class="line"></div>
+  <h3>No hay resultados disponibles</h3>
+  <p>Les résultats de tes matchs seront affichés ici.</p>
+ </div>
+</section>
+
+<section class="section" id="calendrier">
+ <div class="section-heading">
+  <div>
+   <h2>Calendario</h2>
+   <p>Le calendrier des prochaines journées.</p>
+  </div>
+  <span class="section-index">03</span>
+ </div>
+ <div class="empty-panel">
+  <div class="line"></div>
+  <h3>Le calendrier sera bientôt disponible</h3>
+  <p>Les prochaines rencontres seront ajoutées au fil de la saison.</p>
+ </div>
+</section>
+
+<section class="section" id="statistiques">
+ <div class="section-heading">
+  <div>
+   <h2>Statistics Centre</h2>
+   <p>Les données collectives et individuelles du championnat.</p>
+  </div>
+  <span class="section-index">04</span>
+ </div>
+
+ <div class="features-grid">
+  <div class="feature-card">
+   <div class="feature-number">01</div>
+   <h3>Possession</h3>
+   <p>Pourcentage de possession par équipe et par rencontre.</p>
+   <span class="feature-status">À alimenter</span>
+  </div>
+  <div class="feature-card">
+   <div class="feature-number">02</div>
+   <h3>Team ratings</h3>
+   <p>Notes collectives et performances des clubs.</p>
+   <span class="feature-status">À alimenter</span>
+  </div>
+  <div class="feature-card">
+   <div class="feature-number">03</div>
+   <h3>Player ratings</h3>
+   <p>Notes individuelles et moyennes des joueurs.</p>
+   <span class="feature-status">À alimenter</span>
+  </div>
+  <div class="feature-card">
+   <div class="feature-number">04</div>
+   <h3>Máximos goleadores</h3>
+   <p>Classement des meilleurs buteurs.</p>
+   <span class="feature-status">À alimenter</span>
+  </div>
+  <div class="feature-card">
+   <div class="feature-number">05</div>
+   <h3>Top assists</h3>
+   <p>Classement des meilleurs passeurs.</p>
+   <span class="feature-status">À alimenter</span>
+  </div>
+  <div class="feature-card">
+   <div class="feature-number">06</div>
+   <h3>Match analysis</h3>
+   <p>Tirs, passes, corners, fautes et discipline.</p>
+   <span class="feature-status">À alimenter</span>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="clubs">
+ <div class="section-heading">
+  <div>
+   <h2>Los clubes</h2>
+   <p>Les vingt clubs de LALIGA EA SPORTS 2026/27.</p>
+  </div>
+  <span class="section-index">05</span>
+ </div>
+
+ <div class="clubs-grid">
+  <div class="club-placeholder"><div class="club-symbol">ATH</div><strong>Athletic Club</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">ATM</div><strong>Atlético Madrid</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">OSA</div><strong>CA Osasuna</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">CEL</div><strong>Celta Vigo</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">ALA</div><strong>Deportivo Alavés</strong><span>Profil à compléter</span></div>
+
+  <div class="club-placeholder"><div class="club-symbol">ELC</div><strong>Elche CF</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">BAR</div><strong>FC Barcelona</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">GET</div><strong>Getafe CF</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">LEV</div><strong>Levante UD</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">MAL</div><strong>Málaga CF</strong><span>Profil à compléter</span></div>
+
+  <div class="club-placeholder"><div class="club-symbol">RAC</div><strong>Racing Santander</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">RAY</div><strong>Rayo Vallecano</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">DEP</div><strong>RC Deportivo</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">ESP</div><strong>Espanyol</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">BET</div><strong>Real Betis</strong><span>Profil à compléter</span></div>
+
+  <div class="club-placeholder"><div class="club-symbol">RMA</div><strong>Real Madrid</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">RSO</div><strong>Real Sociedad</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">SEV</div><strong>Sevilla FC</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">VAL</div><strong>Valencia CF</strong><span>Profil à compléter</span></div>
+  <div class="club-placeholder"><div class="club-symbol">VIL</div><strong>Villarreal CF</strong><span>Profil à compléter</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="editorial">
+  <div>
+   <div class="hero-kicker">El fútbol español</div>
+   <h2>Una pasión.<br><span>Una historia.</span></h2>
+   <p style="color:#f2b632;font-size:11px;letter-spacing:3px;margin-top:15px;font-weight:800">
+    LALIGA ESPAÑA
+   </p>
+  </div>
+  <p>
+   ALES SOCCER développe un espace consacré au football espagnol,
+   avec une identité éditoriale propre à LALIGA.
+   Retrouvez les clubs, les résultats, les classements et les
+   statistiques détaillées de notre saison FC 27.
+   Chaque rencontre enregistrée contribuera à construire
+   l'histoire de notre championnat.
+  </p>
+ </div>
+ <div class="spanish-colors"><span></span><span></span><span></span></div>
+</section>
+
+</main>
+
+<footer>
+ <div class="footer-inner">
+  <div>
+   <div class="footer-brand">ALES SOCCER</div>
+   <p>LALIGA España Edition · Football Data & Media</p>
+  </div>
+  <div class="footer-right">El fútbol español</div>
+ </div>
+</footer>
+
+</body>
+</html>
+```
